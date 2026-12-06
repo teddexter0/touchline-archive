@@ -28,7 +28,8 @@ function renderInspector(cardId){
 function renderCards(){
  const q=normalize($('#search').value),pos=$('#position').value,only=$('#eligible').checked;
  const result=cards.filter(c=>(!only||eligibility(c.player,preset))&&(!pos||c.positions.includes(pos))&&(!q||normalize([player(c.player).name,c.label,c.positions.join(' '),c.style].join(' ')).includes(q)));
- $('#results-count').textContent=`${result.length} of ${cards.length} cards · ${new Set(result.map(c=>c.player)).size} players`;
+ const playerCount=new Set(result.map(c=>c.player)).size;
+ $('#results-count').textContent=`${result.length} of ${cards.length} cards · ${playerCount} ${playerCount===1?'player':'players'}`;
  $('#card-grid').innerHTML=result.length?result.map(c=>`<button class="player-card" data-card="${esc(c.id)}"><span class="monogram" aria-hidden="true">${player(c.player).name.split(' ').map(n=>n[0]).slice(0,2).join('')}</span><span><h3>${esc(player(c.player).name)}</h3><p>${esc(c.label)}</p><p>${esc(c.style)}</p><span class="card-pos">${esc(c.positions.join(' · '))}</span></span></button>`).join(''):'<p class="empty">No matching cards. Adjust your filters or edit your collection.</p>';
 }
 function openEditor(){$('#cards-input').value=serializeCards(cards);$('#managers-input').value=managers.map(m=>`${m.name} | ${m.style}`).join('\n');$('#import-errors').textContent='';$('#editor').showModal();}
